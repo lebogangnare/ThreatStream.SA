@@ -1,0 +1,43 @@
+# =====================================================================
+# ThreatStream SA - Git Ignore Rules
+# =====================================================================
+
+# 1. Python Virtual Environments (Never commit virtual environments)
+.venv/
+venv/
+env/
+
+# 2. Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 3. Packaging & Distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# 4. Testing & Coverage Caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 5. Secrets & Environment Variables (CRITICAL for API keys)
+.env
+.env.*
+!.env.example
+
+# 6. Raw Data & Local Databases (Prevent bloating Git with data files)
+data/raw/*.json
+data/raw/*.csv
+*.db
+*.sqlite
+*.sqlite3
+
+# 7. IDE & OS Specific Files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

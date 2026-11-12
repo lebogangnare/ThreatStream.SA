@@ -1,0 +1,7 @@
+# =====================================================================
+# ThreatStream SA - Python Dependencies
+# =====================================================================
+# Stage 1 (Foundation): No third-party packages are installed yet.
+# We follow a lightweight, zero-bloat philosophy and will add packages
+# incrementally as each pipeline stage (ingestion, processing, testing)
+# is built.
