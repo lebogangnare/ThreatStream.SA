@@ -28,10 +28,14 @@ htmlcov/
 .env
 .env.*
 !.env.example
+*.key
+*.pem
+*.secret
 
 # 6. Raw Data & Local Databases (Prevent bloating Git with data files)
-data/raw/*.json
-data/raw/*.csv
+data/raw/**/*.json
+data/raw/**/*.csv
+data/raw/**/*.jsonl
 *.db
 *.sqlite
 *.sqlite3

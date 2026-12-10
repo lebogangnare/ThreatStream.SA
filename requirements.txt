@@ -5,3 +5,7 @@
 # We follow a lightweight, zero-bloat philosophy and will add packages
 # incrementally as each pipeline stage (ingestion, processing, testing)
 # is built.
+
+# Stage 2A (Public Cybersecurity API Integration - CISA KEV)
+requests>=2.31.0,<3.0.0
+
