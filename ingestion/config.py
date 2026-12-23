@@ -15,6 +15,14 @@ CISA_KEV_URL: str = (
 )
 CISA_KEV_ALLOWED_HOSTS: frozenset[str] = frozenset({"www.cisa.gov"})
 
+# abuse.ch Feodo Tracker public feed settings (recommended C2 IP blocklist)
+FEODO_TRACKER_SOURCE_NAME: str = "feodo_tracker"
+FEODO_TRACKER_URL: str = (
+    "https://feodotracker.abuse.ch/downloads/"
+    "ipblocklist_recommended.json"
+)
+FEODO_TRACKER_ALLOWED_HOSTS: frozenset[str] = frozenset({"feodotracker.abuse.ch"})
+
 # Network security settings
 # Explicit (connect_timeout_seconds, read_timeout_seconds) tuple
 HTTP_TIMEOUT: tuple[int, int] = (10, 30)
