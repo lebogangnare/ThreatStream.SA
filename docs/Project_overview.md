@@ -1,14 +1,16 @@
 # ThreatStream SA
 ## Project Overview, Technical Architecture & Developer Onboarding Guide
 
-**Project:** ThreatStream SA  
-**Domain:** Cybersecurity / Cyber Threat Intelligence (CTI) / Data Engineering  
-**Primary language:** Python  
-**Initial runtime:** Python 3.10  
-**Compatibility target:** Python 3.13  
-**Initial operating environment:** Linux (Pop!_OS)  
-**Current development stage:** Stage 2A — CISA KEV Integration  
-**Project approach:** Security-first, lightweight, modular and incrementally developed.
+- **Project:** ThreatStream SA
+- **Domain:** Cybersecurity / Cyber Threat Intelligence (CTI) / Data Engineering
+- **Primary language:** Python
+- **Python target:** Python 3.11 as the minimum target; newer versions require compatibility verification
+- **Recommended development version:** Python 3.13
+- **CI-verified Python versions:** Python 3.11, 3.13 and 3.14 (Ubuntu 24.04)
+- **Initial historical runtime:** Python 3.10 (retired following its 1 October 2026 EOL)
+- **Initial operating environment:** Linux (Pop!_OS)
+- **Latest completed ingestion stage:** Stage 2B — Feodo Tracker Integration
+- **Project approach:** Security-first, lightweight, modular and incrementally developed.
 
 ---
 
@@ -337,8 +339,9 @@ The initial technology choices are intentionally lightweight.
 
 | Technology | Purpose |
 |---|---|
-| Python 3.10 | Initial runtime |
-| Python 3.13 | Compatibility target |
+| Python | Python 3.11 as the minimum target; newer versions require compatibility verification (Python 3.13 is the recommended development version) |
+| Python 3.11, 3.13 and 3.14 | Currently CI-verified versions on Ubuntu 24.04 |
+| Python 3.10 (retired) | Historical initial runtime (Stages 1–2A; EOL 1 October 2026) |
 | requests | HTTP communication |
 | JSON | Raw intelligence format |
 | JSONL | Append-only manifest format |
@@ -359,13 +362,15 @@ Python is suitable because it provides:
 - Good testing support.
 - A large cybersecurity and data engineering ecosystem.
 
-## Why Python 3.10 initially?
+## Python support policy
 
-The current development environment has Python 3.10 available.
+ThreatStream SA uses Python 3.11 as the minimum target; newer versions require compatibility verification. Python 3.11, 3.13 and 3.14 are currently CI-verified on Ubuntu 24.04. Python 3.13 is the recommended development version.
 
-The project will use Python 3.10 while maintaining compatibility with Python 3.13 where practical.
+Other Python versions (including intermediate releases such as Python 3.12 or newer future releases) are not automatically considered supported until they undergo compatibility verification.
 
-There is no immediate requirement to install a newer Python version.
+### Historical note: Python 3.10 (retired)
+
+Stages 1 and 2A were originally bootstrapped on Python 3.10 because that was the system runtime available on the initial Pop!_OS development machine, while maintaining compatibility with Python 3.13. Following Python 3.10's official end-of-life on 1 October 2026 (PEP 619 / Python Developer's Guide), Python 3.10 has been retired as an active runtime recommendation and is no longer tested in CI.
 
 ## Why requests?
 
@@ -389,11 +394,13 @@ The project uses a local Python virtual environment:
 .venv/
 ```
 
-It should be created and used with:
+It should be created using the recommended Python 3.13 interpreter:
 
 ```bash
-/usr/bin/python3 -m venv .venv
+python3.13 -m venv .venv
 ```
+
+Other CI-verified interpreters (`python3.11` or `python3.14`) may also be used. Other Python versions (including a system default `/usr/bin/python3` such as Python 3.12 on Ubuntu 24.04) require compatibility verification before being considered supported, and retired Python 3.10 should not be used for new virtual environments.
 
 Install dependencies using:
 
@@ -1333,8 +1340,10 @@ The planned commands are:
 ## Create the virtual environment
 
 ```bash
-/usr/bin/python3 -m venv .venv
+python3.13 -m venv .venv
 ```
+
+*(Python 3.13 is the recommended development version. Other CI-verified interpreters — `python3.11` or `python3.14` — may also be used; other Python versions require compatibility verification.)*
 
 ## Install dependencies
 
@@ -1381,7 +1390,7 @@ The following decisions have already been made and should not be changed casuall
 | Decision | Reason |
 |---|---|
 | Python | Suitable for cybersecurity and data engineering |
-| Python 3.10 initially | Available in the current environment |
+| Python 3.10 initially (historical; retired 1 October 2026) | Available in the initial Pop!_OS environment during Stages 1–2A; superseded after its 1 October 2026 EOL by Python 3.11 as the minimum target; newer versions require compatibility verification (Python 3.11, 3.13 and 3.14 CI-verified on Ubuntu 24.04; Python 3.13 recommended) |
 | requests | Lightweight HTTP dependency |
 | CISA first | Establishes the initial ingestion architecture |
 | Feodo Tracker second | Tests reusability after CISA is stable |

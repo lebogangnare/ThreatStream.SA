@@ -47,7 +47,7 @@ ThreatStream.SA/
 
 To keep the platform lightweight and resource-friendly on machines with limited RAM, the project starts with a minimal stack:
 
-- **Language:** Python 3.13
+- **Language:** Python
 - **Data Format:** JSON
 - **Version Control:** Git & GitHub
 
@@ -56,7 +56,7 @@ To keep the platform lightweight and resource-friendly on machines with limited 
 ## 4. Local Development Setup
 
 ### Prerequisites
-- Python 3.13+
+- **Python:** Python 3.11 as the minimum target; newer versions require compatibility verification (Python 3.11, 3.13 and 3.14 are currently CI-verified on Ubuntu 24.04; Python 3.13 is the recommended development version)
 - Git
 
 ### 1. Clone the Repository
@@ -67,7 +67,8 @@ cd ThreatStream.SA
 
 ### 2. Create and Activate the Virtual Environment
 ```powershell
-# Create the virtual environment
+# Create the virtual environment (Python 3.13 is the recommended development version;
+# other CI-verified versions such as 3.11 or 3.14 may also be used)
 py -3.13 -m venv .venv
 
 # Activate on Windows PowerShell
